@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AT-TADRIS — Arab tilini o'rganish platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --gold: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.55rem;
+      line-height: 2.2;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #06281e;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e23;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f2922 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #04281e;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #34d399;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .word-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 4px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .word-chip:hover {
+      border-color: var(--gold);
+      background: #334155;
+    }
+
+    .translation-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0f172a;
+      border-left: 4px solid var(--gold);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .topics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .topic-pill {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topic-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .topic-pill.active {
+      background: var(--accent);
+      color: #052e23;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .vocab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: 0.15s;
+    }
+
+    .vocab-item:hover {
+      border-color: var(--gold);
+    }
+
+    .flashcard {
+      background: linear-gradient(145deg, #1e293b, #162336);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .lesson-item {
+      background: var(--card-2);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-badge">التدريس</span>
+        <span>AT-TADRIS</span>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('read', this)">O'qish va Tarjima</button>
+        <button class="tab-btn" onclick="openTab('vocab', this)">Mavzuli Lug'atlar</button>
+        <button class="tab-btn" onclick="openTab('lessons', this)">Video &amp; Podcast</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">Boshlang'ich va O'rta daraja</span>
+        <h1>Arab tilini interaktiv o'rganing</h1>
+        <p>
+          Harakatli va harakatsiz arabcha matnlarni o'qing, hayotiy mavzular (shifoxona, bozor, aeroport,
+          restoran, oila va boshqalar) bo'yicha eng kerakli lug'atlarni yodlang.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="savedCount">0</div>
+          <div class="stat-lbl">Saqlangan so'zlar</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="quizScore">0</div>
+          <div class="stat-lbl">Test ballari</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. O'QISH VA TARJIMA -->
+    <section id="read" class="section active">
+      <div class="card">
+        <div class="card-title">
+          <h2>Interaktiv matn (so'z ustiga bosing)</h2>
+          <button class="btn btn-secondary" onclick="toggleTashkil()">
+            Harakatlarni yoqish / o'chirish
+          </button>
+        </div>
+        <div id="readingArea"></div>
+        <div id="wordInspector" class="translation-box">
+          <strong>So'z ma'lumoti:</strong> Yuqoridagi arabcha so'zlardan birini bosing — o'qilishi va o'zbekcha tarjimasi shu yerda chiqadi.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MAVZULI LUG'AT VA O'YIN -->
+    <section id="vocab" class="section">
+      <div class="card">
+        <div class="card-title">
+          <h2>Mavzuni tanlang (<span id="topicCountBadge">0</span> ta mavzu)</h2>
+          <span class="tag" id="activeTopicTitle">Barchasi</span>
+        </div>
+
+        <input
+          type="text"
+          id="vocabSearch"
+          class="search-input"
+          placeholder="So'z yoki mavzu qidiring (masalan: shifoxona, non, doktor, طَبِيب)..."
+          oninput="renderVocabList()"
+        />
+
+        <div class="topics-bar" id="topicsBar"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>Tanlangan mavzu lug'atlari (<span id="wordsCountBadge">0</span> ta so'z)</h2>
+        </div>
+        <div class="vocab-list" id="vocabList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>Flash-kartochka (tanlangan mavzu bo'yicha)</h2>
+          <button class="btn" onclick="nextFlashcard()">Keyingi so'z</button>
+        </div>
+        <div class="flashcard" onclick="flipCard()">
+          <div class="arabic" id="fcArabic">كِتَابٌ</div>
+          <div id="fcHint" style="color: var(--muted);">Tarjimasini ko'rish uchun kartochkani bosing</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 12px;">Tezkor lug'at test</h2>
+        <div id="quizQuestion" style="font-size: 1.1rem; margin-bottom: 10px;"></div>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback" style="margin-top: 12px; font-weight: 600; color: var(--gold);"></div>
+      </div>
+    </section>
+
+    <!-- 3. VIDEO & PODCAST -->
+    <section id="lessons" class="section">
+      <div class="card">
+        <h2 style="margin-bottom: 14px;">Darslar va Podcast namunalari</h2>
+        <div class="grid-2">
+          <div class="lesson-item">
+            <span class="tag">Video dars</span>
+            <h3>1-dars: Arab alifbosi va talaffuz</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">
+              YouTube'dagi dars havolasini qo'shish uchun kod ichidagi iframe manzilini o'zgartiring.
+            </p>
+          </div>
+          <div class="lesson-item">
+            <span class="tag">Podcast</span>
+            <h3>Kundalik suhbat: Kutubxonada</h3>
+            <p class="arabic" style="font-size: 1.25rem; margin-top: 8px;">أَنَا أَقْرَأُ كِتَابًا جَدِيدًا</p>
+            <p style="color: var(--muted); font-size: 0.9rem;">Men yangi kitob o'qiyapman.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let showTashkil = true;
+    let isFlipped = false;
+    let fcIndex = 0;
+    let quizIndex = 0;
+    let score = 0;
+    let selectedTopicId = "all";
+    const savedWords = new Set();
+
+    const textTokens = [
+      { withTashkil: "السَّلَامُ", plain: "السلام", tr: "As-salamu", meaning: "Tinchlik / Salom" },
+      { withTashkil: "عَلَيْكُمْ.", plain: "عليكم.", tr: "'alaykum", meaning: "Sizlarga bo'lsin" },
+      { withTashkil: "أَنَا", plain: "أنا", tr: "Ana", meaning: "Men" },
+      { withTashkil: "طَالِبٌ", plain: "طالب", tr: "Talibun", meaning: "Talaba / O'quvchi" },
+      { withTashkil: "أُحِبُّ", plain: "أحب", tr: "Uhibbu", meaning: "Yaxshi ko'raman" },
+      { withTashkil: "اللُّغَةَ", plain: "اللغة", tr: "Al-lughata", meaning: "Til" },
+      { withTashkil: "الْعَرَبِيَّةَ", plain: "العربية", tr: "Al-'arabiyyata", meaning: "Arabcha" },
+      { withTashkil: "وَأَقْرَأُ", plain: "وأقرأ", tr: "Wa-aqra'u", meaning: "Va o'qiyman" },
+      { withTashkil: "الْكُتُبَ", plain: "الكتب", tr: "Al-kutuba", meaning: "Kitoblarni" },
+      { withTashkil: "كُلَّ", plain: "كل", tr: "Kulla", meaning: "Har" },
+      { withTashkil: "يَوْمٍ.", plain: "يوم.", tr: "yawmin", meaning: "kuni" }
+    ];
+
+    const vocabTopics = [
+      {
+        id: "hospital",
+        title: "1. Shifoxonada (المُسْتَشْفَى)",
+        words: [
+          { ar: "مُسْتَشْفَى", tr: "Mustashfa", uz: "Shifoxona" },
+          { ar: "طَبِيبٌ", tr: "Tabibun", uz: "Shifokor / Doktor" },
+          { ar: "مُمَرِّضَةٌ", tr: "Mumarridatun", uz: "Hamshira" },
+          { ar: "مَرِيضٌ", tr: "Maridun", uz: "Bemor" },
+          { ar: "دَوَاءٌ", tr: "Dawa'un", uz: "Dori" },
+          { ar: "صَيْدَلِيَّةٌ", tr: "Saydaliyyatun", uz: "Dorixona" },
+          { ar: "أَلَمٌ", tr: "Alamun", uz: "Og'riq" },
+          { ar: "صُدَاعٌ", tr: "Suda'un", uz: "Bosh og'rig'i" },
+          { ar: "حُمَّى", tr: "Humma", uz: "Isitma" },
+          { ar: "زُكَامٌ", tr: "Zukamun", uz: "Tumov / Shamollash" },
+          { ar: "سُعَالٌ", tr: "Su'alun", uz: "Yo'tal" },
+          { ar: "ضَغْطُ الدَّمِ", tr: "Daghtud-dami", uz: "Qon bosimi" },
+          { ar: "فَحْصٌ", tr: "Fahasun", uz: "Tekshiruv / Ko'rik" },
+          { ar: "وِصْفَةٌ طِبِّيَّةٌ", tr: "Wisfatun tibbiyyatun", uz: "Retsept" },
+          { ar: "حُقْنَةٌ", tr: "Huqnatun", uz: "Ukol / In'ektsiya" },
+          { ar: "حَبَّةٌ", tr: "Habbatun", uz: "Tabletka / Dori donasi" },
+          { ar: "إِسْعَافٌ", tr: "Is'afun", uz: "Tez yordam" },
+          { ar: "طَوَارِئُ", tr: "Tawari'u", uz: "Shoshilinch bo'lim" },
+          { ar: "جُرْحٌ", tr: "Jurhun", uz: "Jarohat / Yara" },
+          { ar: "عَمَلِيَّةٌ جِرَاحِيَّةٌ", tr: "'Amaliyyatun jirahiyyatun", uz: "Jarrohlik amaliyoti" }
+        ]
+      },
+      {
+        id: "market",
+        title: "2. Bozorda va Do'konda (السُّوقُ)",
+        words: [
+          { ar: "سُوقٌ", tr: "Suqun", uz: "Bozor" },
+          { ar: "دُكَّانٌ / مَتْجَرٌ", tr: "Dukkanun / Matjarun", uz: "Do'kon" },
+          { ar: "بَائِعٌ", tr: "Ba'i'un", uz: "Sotuvchi" },
+          { ar: "مُشْتَرٍ", tr: "Mushtarin", uz: "Xaridor" },
+          { ar: "سِعْرٌ / ثَمَنٌ", tr: "Si'run / Thamanun", uz: "Narx" },
+          { ar: "رَخِيصٌ", tr: "Rakhisun", uz: "Arzon" },
+          { ar: "غَالٍ", tr: "Ghalin", uz: "Qimmat" },
+          { ar: "تَخْفِيضٌ", tr: "Takhfidun", uz: "Chegirma" },
+          { ar: "نُقُودٌ / فُلُوسٌ", tr: "Nuqudun / Fulusun", uz: "Pul" },
+          { ar: "فَاتُورَةٌ", tr: "Faturatun", uz: "Chek / Hisob-faktura" },
+          { ar: "كِيلُو", tr: "Kilu", uz: "Kilogramm" },
+          { ar: "مِيزَانٌ", tr: "Mizanun", uz: "Tarozi" },
+          { ar: "فَوَاكِهُ", tr: "Fawakihu", uz: "Mevalar" },
+          { ar: "خُضْرَاوَاتٌ", tr: "Khudrawatun", uz: "Sabzavotlar" },
+          { ar: "تُفَّاحٌ", tr: "Tuffahun", uz: "Olma" },
+          { ar: "مَوْزٌ", tr: "Mawzun", uz: "Banan" },
+          { ar: "طَمَاطِمُ", tr: "Tamatimu", uz: "Pomidor" },
+          { ar: "خِيَارٌ", tr: "Khiyarun", uz: "Bodring" },
+          { ar: "خُبْزٌ", tr: "Khubzun", uz: "Non" },
+          { ar: "كِيسٌ", tr: "Kisun", uz: "Xalta / Paket" }
+        ]
+      },
+      {
+        id: "restaurant",
+        title: "3. Restoran va Taomlar (المَطْعَمُ)",
+        words: [
+          { ar: "مَطْعَمٌ", tr: "Mat'amun", uz: "Restoran / Oshxona" },
+          { ar: "قَائِمَةُ الطَّعَامِ", tr: "Qa'imatut-ta'ami", uz: "Menyu / Taomnoma" },
+          { ar: "نَادِلٌ", tr: "Nadilun", uz: "Ofitsiant" },
+          { ar: "فُطُورٌ", tr: "Futurun", uz: "Nonushta" },
+          { ar: "غَدَاءٌ", tr: "Ghada'un", uz: "Tushlik" },
+          { ar: "عَشَاءٌ", tr: "'Asha'un", uz: "Kechki ovqat" },
+          { ar: "مَاءٌ", tr: "Ma'un", uz: "Suv" },
+          { ar: "شَايٌ", tr: "Shayun", uz: "Choy" },
+          { ar: "قَهْوَةٌ", tr: "Qahwatun", uz: "Qahva" },
+          { ar: "لَحْمٌ", tr: "Lahmun", uz: "Go'sht" },
+          { ar: "دَجَاجٌ", tr: "Dajajun", uz: "Tovuq go'shti" },
+          { ar: "أُرْزٌ", tr: "Urzun", uz: "Guruch / Osh" },
+          { ar: "حَسَاءٌ / شُورْبَةٌ", tr: "Hasa'un / Shurbatun", uz: "Sho'rva" },
+          { ar: "سَلَطَةٌ", tr: "Salatatun", uz: "Salat" },
+          { ar: "مِلْحٌ", tr: "Milhun", uz: "Tuz" },
+          { ar: "سُكَّرٌ", tr: "Sukkarun", uz: "Shakar" },
+          { ar: "مِلْعَقَةٌ", tr: "Mil'aqatun", uz: "Qoshiq" },
+          { ar: "شَوْكَةٌ", tr: "Shawkatun", uz: "Sanchqi" },
+          { ar: "سِكِّينٌ", tr: "Sikkinun", uz: "Pichoq" },
+          { ar: "الحِسَابُ", tr: "Al-hisabu", uz: "Hisob (to'lov)" }
+        ]
+      },
+      {
+        id: "travel",
+        title: "4. Safar va Aeroport (السَّفَرُ)",
+        words: [
+          { ar: "مَطَارٌ", tr: "Matarun", uz: "Aeroport" },
+          { ar: "طَائِرَةٌ", tr: "Ta'iratun", uz: "Samolyot" },
+          { ar: "جَوَازُ السَّفَرِ", tr: "Jawazus-safari", uz: "Pasport" },
+          { ar: "تَأْشِيرَةٌ", tr: "Ta'shiratun", uz: "Viza" },
+          { ar: "تَذْكِرَةٌ", tr: "Tadhkiratun", uz: "Chipta / Bilet" },
+          { ar: "حَقِيبَةٌ", tr: "Haqibatun", uz: "Chamadon / Sumka" },
+          { ar: "فُنْدُقٌ", tr: "Funduqun", uz: "Mehmonxona" },
+          { ar: "غُرْفَةٌ", tr: "Ghurfatun", uz: "Xona" },
+          { ar: "حَجْزٌ", tr: "Hajzun", uz: "Band qilish (Bron)" },
+          { ar: "مِفْتَاحٌ", tr: "Miftahun", uz: "Kalit" },
+          { ar: "سَيَّارَةُ أُجْرَةٍ", tr: "Sayyaratu ujratin", uz: "Taksi" },
+          { ar: "حَافِلَةٌ", tr: "Hafilatun", uz: "Avtobus" },
+          { ar: "قِطَارٌ", tr: "Qitarun", uz: "Poyezd" },
+          { ar: "مَحَطَّةٌ", tr: "Mahattatun", uz: "Bekat / Vokzal" },
+          { ar: "خَرِيطَةٌ", tr: "Kharitatun", uz: "Xarita" },
+          { ar: "شَارِعٌ", tr: "Shari'un", uz: "Ko'cha" },
+          { ar: "يَمِينٌ", tr: "Yaminun", uz: "O'ng tomon" },
+          { ar: "يَسَارٌ", tr: "Yasarun", uz: "Chap tomon" },
+          { ar: "مُبَاشَرَةً", tr: "Mubasharatan", uz: "To'g'riga" },
+          { ar: "رِحْلَةٌ", tr: "Rihlatun", uz: "Sayohat / Reys" }
+        ]
+      },
+      {
+        id: "education",
+        title: "5. Ta'lim va Maktab (التَّعْلِيمُ)",
+        words: [
+          { ar: "مَدْرَسَةٌ", tr: "Madrasatun", uz: "Maktab" },
+          { ar: "جَامِعَةٌ", tr: "Jami'atun", uz: "Universitet" },
+          { ar: "مُعَلِّمٌ / أُسْتَاذٌ", tr: "Mu'allimun / Ustadhu", uz: "O'qituvchi / Ustoz" },
+          { ar: "طَالِبٌ", tr: "Talibun", uz: "Talaba / O'quvchi" },
+          { ar: "فَصْلٌ / صَفٌّ", tr: "Faslun / Saffun", uz: "Sinf xonasi" },
+          { ar: "كِتَابٌ", tr: "Kitabun", uz: "Kitob" },
+          { ar: "دَفْتَرٌ", tr: "Daftarun", uz: "Daftar" },
+          { ar: "قَلَمٌ", tr: "Qalamun", uz: "Qalam / Ruchka" },
+          { ar: "سَبُّورَةٌ", tr: "Sabburatun", uz: "Doska" },
+          { ar: "دَرْسٌ", tr: "Darsun", uz: "Dars" },
+          { ar: "وَاجِبٌ مَنْزِلِيٌّ", tr: "Wajibun manziliyyun", uz: "Uy vazifasi" },
+          { ar: "اِمْتِحَانٌ", tr: "Imtihanun", uz: "Imtihon" },
+          { ar: "سُؤَالٌ", tr: "Su'alun", uz: "Savol" },
+          { ar: "جَوَابٌ", tr: "Jawabun", uz: "Javob" },
+          { ar: "مَكْتَبَةٌ", tr: "Maktabatun", uz: "Kutubxona" },
+          { ar: "عِلْمٌ", tr: "'Ilmun", uz: "Ilm" },
+          { ar: "لُغَةٌ", tr: "Lughatun", uz: "Til" },
+          { ar: "قِرَاءَةٌ", tr: "Qira'atun", uz: "O'qish" },
+          { ar: "كِتَابَةٌ", tr: "Kitabatun", uz: "Yozish" },
+          { ar: "نَجَاحٌ", tr: "Najahun", uz: "Muvaffaqiyat" }
+        ]
+      },
+      {
+        id: "family",
+        title: "6. Oila va Qarindoshlar (الأُسْرَةُ)",
+        words: [
+          { ar: "أُسْرَةٌ / عَائِلَةٌ", tr: "Usratun / 'A'ilatun", uz: "Oila" },
+          { ar: "أَبٌ / وَالِدٌ", tr: "Abun / Walidun", uz: "Ota" },
+          { ar: "أُمٌّ / وَالِدَةٌ", tr: "Ummun / Walidatun", uz: "Ona" },
+          { ar: "اِبْنٌ", tr: "Ibnun", uz: "O'g'il farzand" },
+          { ar: "بِنْتٌ / اِبْنَةٌ", tr: "Bintun / Ibnatun", uz: "Qiz farzand" },
+          { ar: "أَخٌ", tr: "Akhun", uz: "Aka / Uka" },
+          { ar: "أُخْتٌ", tr: "Ukhtun", uz: "Opa / Singil" },
+          { ar: "جَدٌّ", tr: "Jaddun", uz: "Bobo" },
+          { ar: "جَدَّةٌ", tr: "Jaddatun", uz: "Buvi" },
+          { ar: "عَمٌّ", tr: "'Ammun", uz: "Amaki" },
+          { ar: "عَمَّةٌ", tr: "'Ammatun", uz: "Amma" },
+          { ar: "خَالٌ", tr: "Khalun", uz: "Tog'a" },
+          { ar: "خَالَةٌ", tr: "Khalatun", uz: "Xola" },
+          { ar: "زَوْجٌ", tr: "Zawjun", uz: "Er / Turmush o'rtoq" },
+          { ar: "زَوْجَةٌ", tr: "Zawjatun", uz: "Xotin / Ayol" },
+          { ar: "حَفِيدٌ", tr: "Hafidun", uz: "Nevara (o'g'il)" },
+          { ar: "حَفِيدَةٌ", tr: "Hafidatun", uz: "Nevara (qiz)" },
+          { ar: "طِفْلٌ", tr: "Tiflun", uz: "Bola / Go'dak" },
+          { ar: "قَرِيبٌ", tr: "Qaribun", uz: "Qarindosh" },
+          { ar: "ضَيْفٌ", tr: "Dayfun", uz: "Mehmon" }
+        ]
+      },
+      {
+        id: "home",
+        title: "7. Uy va Jihozlar (البَيْتُ)",
+        words: [
+          { ar: "بَيْتٌ / مَنْزِلٌ", tr: "Baytun / Manzilun", uz: "Uy / Xonadon" },
+          { ar: "بَابٌ", tr: "Babun", uz: "Eshik" },
+          { ar: "نَافِذَةٌ / شُبَّاكٌ", tr: "Nafidhatun / Shubbakun", uz: "Deraza" },
+          { ar: "غُرْفَةُ النَّوْمِ", tr: "Ghurfatun-nawmi", uz: "Yotoqxona" },
+          { ar: "غُرْفَةُ الجُلُوسِ", tr: "Ghurfatul-julus", uz: "Mehmonxona" },
+          { ar: "مَطْبَخٌ", tr: "Matbakhun", uz: "Oshxona" },
+          { ar: "حَمَّامٌ", tr: "Hammamun", uz: "Hammom / Yuvinish xonasi" },
+          { ar: "سَرِيرٌ", tr: "Sarirun", uz: "Krovat / Yotoq" },
+          { ar: "طَاوِلَةٌ", tr: "Tawilatun", uz: "Stol" },
+          { ar: "كُرْسِيٌّ", tr: "Kursiyyun", uz: "Stul" },
+          { ar: "خِزَانَةٌ", tr: "Khizanatun", uz: "Shkaf / Javon" },
+          { ar: "سَجَّادَةٌ", tr: "Sajjadatun", uz: "Gilam / Joynamoz" },
+          { ar: "وِسَادَةٌ", tr: "Wisadatun", uz: "Yostiq" },
+          { ar: "بَطَّانِيَّةٌ", tr: "Battaniyyatun", uz: "Adyol / Ko'rpa" },
+          { ar: "مِرْآةٌ", tr: "Mir'atun", uz: "Ko'zgu / Oyna" },
+          { ar: "ثَلَّاجَةٌ", tr: "Thallajatun", uz: "Muzlatkich" },
+          { ar: "غَسَّالَةٌ", tr: "Ghassalatun", uz: "Kir yuvish mashinasi" },
+          { ar: "مِصْبَاحٌ", tr: "Misbahun", uz: "Chiroq / Lampa" },
+          { ar: "حَدِيقَةٌ", tr: "Hadiqatun", uz: "Bog' / Hovli" },
+          { ar: "سَقْفٌ", tr: "Saqfun", uz: "Shift / Tom" }
+        ]
+      },
+      {
+        id: "clothes",
+        title: "8. Kiyim-kechaklar (المَلَابِسُ)",
+        words: [
+          { ar: "مَلَابِسُ", tr: "Malabisu", uz: "Kiyimlar" },
+          { ar: "قَمِيصٌ", tr: "Qamisun", uz: "Ko'ylak" },
+          { ar: "بَنْطَلُونٌ / سِرْوَالٌ", tr: "Bantalunun / Sirwalun", uz: "Shim" },
+          { ar: "مِعْطَفٌ", tr: "Mi'tafun", uz: "Palto / Kurtka" },
+          { ar: "سُتْرَةٌ", tr: "Sutratun", uz: "Jaket / Pidjak" },
+          { ar: "فُسْتَانٌ", tr: "Fustanun", uz: "Ayollar ko'ylagi" },
+          { ar: "حِجَابٌ / خِمَارٌ", tr: "Hijabun / Khimarun", uz: "Ro'mol / Hijob" },
+          { ar: "حِذَاءٌ", tr: "Hidha'un", uz: "Oyoq kiyim / Tufli" },
+          { ar: "جَوْرَبٌ", tr: "Jawrabun", uz: "Paypoq" },
+          { ar: "قُبَّعَةٌ", tr: "Qubba'atun", uz: "Shapka / Bosh kiyim" },
+          { ar: "حِزَامٌ", tr: "Hizamun", uz: "Kamar" },
+          { ar: "رَبْطَةُ عُنُقٍ", tr: "Rabtatu 'unuqin", uz: "Galstuk" },
+          { ar: "قُفَّازٌ", tr: "Quffazun", uz: "Qo'lqop" },
+          { ar: "نَظَّارَةٌ", tr: "Nazzaratun", uz: "Ko'zoynak" },
+          { ar: "سَاعَةٌ", tr: "Sa'atun", uz: "Qo'l soati" },
+          { ar: "جَيْبٌ", tr: "Jaybun", uz: "Cho'ntak" },
+          { ar: "زِرٌّ", tr: "Zirrun", uz: "Tugma" },
+          { ar: "قُطْنٌ", tr: "Qutnun", uz: "Paxta (mato)" },
+          { ar: "صُوفٌ", tr: "Sufun", uz: "Jun (mato)" },
+          { ar: "مَقَاسٌ", tr: "Maqasun", uz: "O'lcham (Razmer)" }
+        ]
+      },
+      {
+        id: "professions",
+        title: "9. Kasblar va Hunarlar (المِهَنُ)",
+        words: [
+          { ar: "مِهْنَةٌ / وَظِيفَةٌ", tr: "Mihnatun / Wazifatun", uz: "Kasb / Lavozim" },
+          { ar: "مُهَنْدِسٌ", tr: "Muhandisun", uz: "Muhandis" },
+          { ar: "مُبَرْمِجٌ", tr: "Mubarmijun", uz: "Dasturchi" },
+          { ar: "صَحَفِيٌّ", tr: "Sahafiyyun", uz: "Jurnalist" },
+          { ar: "مُحَامٍ", tr: "Muhamin", uz: "Advokat" },
+          { ar: "قَاضٍ", tr: "Qadin", uz: "Sudya / Qozi" },
+          { ar: "شُرْطِيٌّ", tr: "Shurtiyyun", uz: "Politsiyachi / Militsiya" },
+          { ar: "جُنْدِيٌّ", tr: "Jundiyyun", uz: "Askar" },
+          { ar: "طَيَّارٌ", tr: "Tayyarun", uz: "Uchuvchi (Pilot)" },
+          { ar: "سَائِقٌ", tr: "Sa'iqun", uz: "Haydovchi" },
+          { ar: "طَبَّاخٌ", tr: "Tabbakhun", uz: "Oshpaz" },
+          { ar: "خَبَّازٌ", tr: "Khabbazun", uz: "Nonvoy" },
+          { ar: "نَجَّارٌ", tr: "Najjarun", uz: "Duradgor" },
+          { ar: "حَدَّادٌ", tr: "Haddadun", uz: "Temirchi" },
+          { ar: "خَيَّاطٌ", tr: "Khayyatun", uz: "Tikuvchi" },
+          { ar: "حَلَّاقٌ", tr: "Hallaqun", uz: "Sartarosh" },
+          { ar: "مُزَارِعٌ / فَلَّاحٌ", tr: "Muzari'un / Fallahun", uz: "Dehqon / Fermer" },
+          { ar: "تَاجِرٌ", tr: "Tajirun", uz: "Savdogar / Tadbirkor" },
+          { ar: "مُحَاسِبٌ", tr: "Muhasibun", uz: "Hisobchi (Buxgalter)" },
+          { ar: "مُدِيرٌ", tr: "Mudirun", uz: "Direktor / Boshqaruvchi" }
+        ]
+      },
+      {
+        id: "time",
+        title: "10. Vaqt, Kunlar va Oylar (الوَقْتُ)",
+        words: [
+          { ar: "وَقْتٌ / زَمَنٌ", tr: "Waqtun / Zamanun", uz: "Vaqt / Zamon" },
+          { ar: "ثَانِيَةٌ", tr: "Thaniyatun", uz: "Soniya" },
+          { ar: "دَقِيقَةٌ", tr: "Daqiqatun", uz: "Daqiqa" },
+          { ar: "سَاعَةٌ", tr: "Sa'atun", uz: "Soat" },
+          { ar: "يَوْمٌ", tr: "Yawmun", uz: "Kun" },
+          { ar: "أُسْبُوعٌ", tr: "Usbu'un", uz: "Hafta" },
+          { ar: "شَهْرٌ", tr: "Shahrun", uz: "Oy" },
+          { ar: "سَنَةٌ / عَامٌ", tr: "Sanatun / 'Amun", uz: "Yil" },
+          { ar: "اليَوْمَ", tr: "Al-yawma", uz: "Bugun" },
+          { ar: "أَمْسِ", tr: "Amsi", uz: "Kecha" },
+          { ar: "غَدًا", tr: "Ghadan", uz: "Ertaga" },
+          { ar: "صَبَاحٌ", tr: "Sabahun", uz: "Ertalab / Tong" },
+          { ar: "ظُهْرٌ", tr: "Zuhrun", uz: "Peshin / Tush payti" },
+          { ar: "عَصْرٌ", tr: "'Asrun", uz: "Asr / Kechga yaqin" },
+          { ar: "مَسَاءٌ", tr: "Masa'un", uz: "Kechqurun" },
+          { ar: "لَيْلٌ", tr: "Laylun", uz: "Tun / Kecha" },
+          { ar: "الآنَ", tr: "Al-'ana", uz: "Hozir" },
+          { ar: "مُبَكِّرًا", tr: "Mubakkiran", uz: "Erta" },
+          { ar: "مُتَأَخِّرًا", tr: "Muta'akhkhiran", uz: "Kech" },
+          { ar: "دَائِمًا", tr: "Da'iman", uz: "Doimo / Har doim" }
+        ]
+      },
+      {
+        id: "weather",
+        title: "11. Ob-havo va Fasllar (الطَّقْسُ)",
+        words: [
+          { ar: "طَقْسٌ / جَوٌّ", tr: "Taqsun / Jawwun", uz: "Ob-havo" },
+          { ar: "رَبِيعٌ", tr: "Rabi'un", uz: "Bahor" },
+          { ar: "صَيْفٌ", tr: "Sayfun", uz: "Yoz" },
+          { ar: "خَرِيفٌ", tr: "Kharifun", uz: "Kuz" },
+          { ar: "شِتَاءٌ", tr: "Shita'un", uz: "Qish" },
+          { ar: "شَمْسٌ", tr: "Shamsun", uz: "Quyosh" },
+          { ar: "قَمَرٌ", tr: "Qamarun", uz: "Oy (osmondagi)" },
+          { ar: "سَمَاءٌ", tr: "Sama'un", uz: "Osmon" },
+          { ar: "سَحَابَةٌ / غَيْمٌ", tr: "Sahabatun / Ghaymun", uz: "Bulut" },
+          { ar: "مَطَرٌ", tr: "Matarun", uz: "Yomg'ir" },
+          { ar: "ثَلْجٌ", tr: "Thaljun", uz: "Qor / Muz" },
+          { ar: "رِيحٌ / هَوَاءٌ", tr: "Rihun / Hawa'un", uz: "Shamol / Havo" },
+          { ar: "عَاصِفَةٌ", tr: "'Asifatun", uz: "Bo'ron" },
+          { ar: "حَارٌّ", tr: "Harrun", uz: "Issiq" },
+          { ar: "بَارِدٌ", tr: "Baridun", uz: "Sovuq" },
+          { ar: "مُعْتَدِلٌ", tr: "Mu'tadilun", uz: "Mo'tadil / Iliq" },
+          { ar: "ضَبَابٌ", tr: "Dababun", uz: "Tuman" },
+          { ar: "رَعْدٌ", tr: "Ra'dun", uz: "Momaqaldiroq" },
+          { ar: "بَرْقٌ", tr: "Barqun", uz: "Chaqmoq" },
+          { ar: "دَرَجَةُ الحَرَارَةِ", tr: "Darajatul-hararati", uz: "Harorat darajasi" }
+        ]
+      },
+      {
+        id: "body",
+        title: "12. Tana a'zolari (أَعْضَاءُ الجِسْمِ)",
+        words: [
+          { ar: "جِسْمٌ / بَدَنٌ", tr: "Jismun / Badanun", uz: "Tana / Beden" },
+          { ar: "رَأْسٌ", tr: "Ra'sun", uz: "Bosh" },
+          { ar: "شَعْرٌ", tr: "Sha'run", uz: "Soch" },
+          { ar: "وَجْهٌ", tr: "Wajhun", uz: "Yuz" },
+          { ar: "عَيْنٌ", tr: "'Aynun", uz: "Ko'z" },
+          { ar: "أُذُنٌ", tr: "Udhunun", uz: "Quloq" },
+          { ar: "أَنْفٌ", tr: "Anfun", uz: "Burun" },
+          { ar: "فَمٌ", tr: "Famun", uz: "Og'iz" },
+          { ar: "لِسَانٌ", tr: "Lisanun", uz: "Til" },
+          { ar: "سِنٌّ / أَسْنَانٌ", tr: "Sinnun / Asnanun", uz: "Tish / Tishlar" },
+          { ar: "رَقَبَةٌ / عُنُقٌ", tr: "Raqabatun / 'Unuqun", uz: "Bo'yin" },
+          { ar: "كَتِفٌ", tr: "Katifun", uz: "Yelka" },
+          { ar: "يَدٌ", tr: "Yadun", uz: "Qo'l" },
+          { ar: "إِصْبَعٌ", tr: "Isba'un", uz: "Barmoq" },
+          { ar: "صَدْرٌ", tr: "Sadrun", uz: "Ko'krak / Qalb" },
+          { ar: "قَلْبٌ", tr: "Qalbun", uz: "Yurak" },
+          { ar: "بَطْنٌ", tr: "Batnun", uz: "Qorin" },
+          { ar: "ظَهْرٌ", tr: "Zahrun", uz: "Orqa / Bel" },
+          { ar: "رِجْلٌ / قَدَمٌ", tr: "Rijlun / Qadamun", uz: "Oyoq / Tovon" },
+          { ar: "رُكْبَةٌ", tr: "Rukbatun", uz: "Tizza" }
+        ]
+      },
+      {
+        id: "colors",
+        title: "13. Ranglar va Shakllar (الأَلْوَانُ)",
+        words: [
+          { ar: "لَوْنٌ / أَلْوَانٌ", tr: "Lawnun / Alwanun", uz: "Rang / Ranglar" },
+          { ar: "أَبْيَضُ", tr: "Abyadu", uz: "Oq" },
+          { ar: "أَسْوَدُ", tr: "Aswadu", uz: "Qora" },
+          { ar: "أَحْمَرُ", tr: "Ahmaru", uz: "Qizil" },
+          { ar: "أَخْضَرُ", tr: "Akhdaru", uz: "Yashil" },
+          { ar: "أَزْرَقُ", tr: "Azraqu", uz: "Ko'k" },
+          { ar: "أَصْفَرُ", tr: "Asfaru", uz: "Sariq" },
+          { ar: "بُرْتُقَالِيٌّ", tr: "Burtuqaliyyun", uz: "To'q sariq (Apelsin)" },
+          { ar: "بُنِّيٌّ", tr: "Bunniyyun", uz: "Jigarrang" },
+          { ar: "رَمَادِيٌّ", tr: "Ramadiyyun", uz: "Kulrang" },
+          { ar: "وَرْدِيٌّ", tr: "Wardiyyun", uz: "Pushti" },
+          { ar: "بَنَفْسَجِيٌّ", tr: "Banafsajiyyun", uz: "Binafsharang" },
+          { ar: "ذَهَبِيٌّ", tr: "Dhahabiyyun", uz: "Oltin rang" },
+          { ar: "فِضِّيٌّ", tr: "Fiddiyyun", uz: "Kumush rang" },
+          { ar: "فَاتِحٌ", tr: "Fatihun", uz: "Och (rang)" },
+          { ar: "غَامِقٌ", tr: "Ghamiqun", uz: "To'q (rang)" },
+          { ar: "دَائِرَةٌ", tr: "Da'iratun", uz: "Doira / Aylana" },
+          { ar: "مُرَبَّعٌ", tr: "Murabba'un", uz: "Kvadrat / To'rtburchak" },
+          { ar: "مُثَلَّثٌ", tr: "Muthallathun", uz: "Uchburchak" },
+          { ar: "نَجْمَةٌ", tr: "Najmatun", uz: "Yulduzcha" }
+        ]
+      },
+      {
+        id: "transport",
+        title: "14. Transport va Yo'llar (المُوَاصَلَاتُ)",
+        words: [
+          { ar: "سَيَّارَةٌ", tr: "Sayyaratun", uz: "Avtomobil / Mashina" },
+          { ar: "دَرَّاجَةٌ", tr: "Darrajatun", uz: "Velosiped" },
+          { ar: "دَرَّاجَةٌ نَارِيَّةٌ", tr: "Darrajatun nariyyatun", uz: "Mototsikl" },
+          { ar: "شَاحِنَةٌ", tr: "Shahinatun", uz: "Yuk mashinasi" },
+          { ar: "سَفِينَةٌ", tr: "Safinatun", uz: "Kema" },
+          { ar: "قَارِبٌ", tr: "Qaribun", uz: "Qayiq" },
+          { ar: "مِتْرُو / قِطَارُ الأَنْفَاقِ", tr: "Mitru / Qitarul-anfaqi", uz: "Metro" },
+          { ar: "طَرِيقٌ", tr: "Tariqun", uz: "Yo'l" },
+          { ar: "جِسْرٌ", tr: "Jisrun", uz: "Ko'prik" },
+          { ar: "نَفَقٌ", tr: "Nafaqun", uz: "Tunnel" },
+          { ar: "إِشَارَةُ المُرُورِ", tr: "Isharatul-mururi", uz: "Svetofor" },
+          { ar: "مَوْقِفُ السَّيَّارَاتِ", tr: "Mawqifus-sayyarati", uz: "Avtoturargoh (Parkovka)" },
+          { ar: "مَحَطَّةُ الوَقُودِ", tr: "Mahattatul-waqudi", uz: "Yoqilg'i quyish shoxobchasi" },
+          { ar: "بِنْزِينٌ / وَقُودٌ", tr: "Binzinun / Waqudun", uz: "Benzin / Yoqilg'i" },
+          { ar: "عَجَلَةٌ / إِطَارٌ", tr: "'Ajalatun / Itarun", uz: "G'ildirak / Shina" },
+          { ar: "رُخْصَةُ القِيَادَةِ", tr: "Rukhsatul-qiyadati", uz: "Haydovchilik guvohnomasi" },
+          { ar: "حَادِثٌ", tr: "Hadithun", uz: "Yo'l-transport hodisasi" },
+          { ar: "سُرْعَةٌ", tr: "Sur'atun", uz: "Tezlik" },
+          { ar: "اِزْدِحَامٌ", tr: "Izdihamun", uz: "Tirbandlik (Probka)" },
+          { ar: "مِينَاءٌ", tr: "Mina'un", uz: "Port / Bandargoh" }
+        ]
+      },
+      {
+        id: "nature",
+        title: "15. Tabiat va Hayvonlar (الطَّبِيعَةُ)",
+        words: [
+          { ar: "طَبِيعَةٌ", tr: "Tabi'atun", uz: "Tabiat" },
+          { ar: "أَرْضٌ", tr: "Ardun", uz: "Yer" },
+          { ar: "بَحْرٌ", tr: "Bahrun", uz: "Dengiz" },
+          { ar: "نَهْرٌ", tr: "Nahrun", uz: "Daryo" },
+          { ar: "بُحَيْرَةٌ", tr: "Buhayratun", uz: "Ko'l" },
+          { ar: "جَبَلٌ", tr: "Jabalun", uz: "Tog'" },
+          { ar: "غَابَةٌ", tr: "Ghabatun", uz: "O'rmon" },
+          { ar: "صَحْرَاءُ", tr: "Sahra'u", uz: "Sahro / Cho'l" },
+          { ar: "شَجَرَةٌ", tr: "Shajaratun", uz: "Daraxt" },
+          { ar: "زَهْرَةٌ / وَرْدَةٌ", tr: "Zahratun / Wardatun", uz: "Gul / Atirgul" },
+          { ar: "عُشْبٌ", tr: "'Ushbun", uz: "O't / Maysa" },
+          { ar: "حَيَوَانٌ", tr: "Hayawanun", uz: "Hayvon" },
+          { ar: "طَائِرٌ / عُصْفُورٌ", tr: "Ta'irun / 'Usfurun", uz: "Qush / Chumchuq" },
+          { ar: "سَمَكٌ", tr: "Samakun", uz: "Baliq" },
+          { ar: "حِصَانٌ", tr: "Hisanun", uz: "Ot" },
+          { ar: "جَمَلٌ", tr: "Jamalun", uz: "Tuya" },
+          { ar: "بَقَرَةٌ", tr: "Baqaratun", uz: "Sigir" },
+          { ar: "خَرُوفٌ / غَنَمٌ", tr: "Kharufun / Ghanamun", uz: "Qo'y" },
+          { ar: "قِطٌّ", tr: "Qittun", uz: "Mushuk" },
+          { ar: "أَسَدٌ", tr: "Asadun", uz: "Sher" }
+        ]
+      },
+      {
+        id: "mosque",
+        title: "16. Masjid va Ibodat (المَسْجِدُ)",
+        words: [
+          { ar: "مَسْجِدٌ / جَامِعٌ", tr: "Masjidun / Jami'un", uz: "Masjid / Jome masjidi" },
+          { ar: "صَلَاةٌ", tr: "Salatun", uz: "Namoz" },
+          { ar: "وُضُوءٌ", tr: "Wudu'un", uz: "Tahorat" },
+          { ar: "أَذَانٌ", tr: "Adhanun", uz: "Azon" },
+          { ar: "إِقَامَةٌ", tr: "Iqamatun", uz: "Iqomat" },
+          { ar: "إِمَامٌ", tr: "Imamun", uz: "Imom" },
+          { ar: "مُؤَذِّنٌ", tr: "Mu'adhdhinun", uz: "Muazzin" },
+          { ar: "مِحْرَابٌ", tr: "Mihrabun", uz: "Mehrob" },
+          { ar: "مِنْبَرٌ", tr: "Minbarun", uz: "Minbar" },
+          { ar: "مِئْذَنَةٌ", tr: "Mi'dhanatun", uz: "Minora" },
+          { ar: "قِبْلَةٌ", tr: "Qiblatun", uz: "Qibla" },
+          { ar: "قُرْآنٌ كَرِيمٌ", tr: "Qur'anun karimun", uz: "Qur'oni Karim" },
+          { ar: "دُعَاءٌ", tr: "Du'a'un", uz: "Duo" },
+          { ar: "صِيَامٌ / صَوْمٌ", tr: "Siyamun / Sawmun", uz: "Ro'za" },
+          { ar: "زَكَاةٌ", tr: "Zakatun", uz: "Zakot" },
+          { ar: "حَجٌّ", tr: "Hajjun", uz: "Haj" },
+          { ar: "عُمْرَةٌ", tr: "'Umratun", uz: "Umra" },
+          { ar: "صَدَقَةٌ", tr: "Sadaqatun", uz: "Sadaqa" },
+          { ar: "عِيدٌ", tr: "'Idun", uz: "Hayit / Bayram" },
+          { ar: "تَسْبِيحٌ", tr: "Tasbihun", uz: "Tasbeh" }
+        ]
+      },
+      {
+        id: "bank",
+        title: "17. Bank va Moliya (البَنْكُ)",
+        words: [
+          { ar: "بَنْكٌ / مَصْرِفٌ", tr: "Bankun / Masrifun", uz: "Bank" },
+          { ar: "حِسَابٌ بَنْكِيٌّ", tr: "Hisabun bankiyyun", uz: "Bank hisob raqami" },
+          { ar: "بِطَاقَةٌ بَنْكِيَّةٌ", tr: "Bitaqatun bankiyyatun", uz: "Bank kartasi" },
+          { ar: "صَرَّافٌ آلِيٌّ", tr: "Sarrafun aliyyun", uz: "Bankomat" },
+          { ar: "عُمْلَةٌ", tr: "'Umlatun", uz: "Valyuta" },
+          { ar: "تَحْوِيلُ الأَمْوَالِ", tr: "Tahwilul-amwali", uz: "Pul o'tkazmasi" },
+          { ar: "صَرْفُ العُمْلَاتِ", tr: "Sarful-'umlat", uz: "Valyuta ayirboshlash" },
+          { ar: "إِيدَاعٌ", tr: "Ida'un", uz: "Pul qo'yish (Depozit)" },
+          { ar: "سَحْبٌ", tr: "Sahbun", uz: "Pul yechib olish" },
+          { ar: "رَصِيدٌ", tr: "Rasidun", uz: "Balans / Qoldiq mablag'" },
+          { ar: "رَاتِبٌ", tr: "Ratibun", uz: "Oylik maosh" },
+          { ar: "دَيْنٌ", tr: "Daynun", uz: "Qarz" },
+          { ar: "تَوْقِيعٌ", tr: "Tawqi'un", uz: "Imzo" },
+          { ar: "رَقْمٌ سِرِّيٌّ", tr: "Raqmun sirriyyun", uz: "PIN-kod / Maxfiy raqam" },
+          { ar: "إِيصَالٌ", tr: "Isalun", uz: "Kvitansiya / Chek" },
+          { ar: "نَقْدًا", tr: "Naqdan", uz: "Naqd pulda" },
+          { ar: "شِيكٌ", tr: "Shikun", uz: "Chek (bank cheki)" },
+          { ar: "خَزِينَةٌ", tr: "Khazinatun", uz: "Kassa / Seyf" },
+          { ar: "ضَرِيبَةٌ", tr: "Daribatun", uz: "Soliq" },
+          { ar: "رِبْحٌ", tr: "Ribhun", uz: "Foyda / Daromad" }
+        ]
+      },
+      {
+        id: "tech",
+        title: "18. Texnologiya va Aloqa (التِّقْنِيَّةُ)",
+        words: [
+          { ar: "هَاتِفٌ / جَوَّالٌ", tr: "Hatifun / Jawwalun", uz: "Telefon / Mobil telefon" },
+          { ar: "حَاسُوبٌ / كَمْبِيُوتَر", tr: "Hasubun / Kambiyutar", uz: "Kompyuter" },
+          { ar: "إِنْتَرْنِت", tr: "Intarnit", uz: "Internet" },
+          { ar: "مَوْقِعٌ", tr: "Mawqi'un", uz: "Veb-sayt" },
+          { ar: "تَطْبِيقٌ", tr: "Tatbiqun", uz: "Ilova (Programma)" },
+          { ar: "بَرِيدٌ إِلِكْتُرُونِيٌّ", tr: "Baridun ilikturuniyyun", uz: "Elektron pochta (Email)" },
+          { ar: "رِسَالَةٌ", tr: "Risalatun", uz: "Xabar / SMS" },
+          { ar: "مُكَالَمَةٌ", tr: "Mukalamatun", uz: "Qo'ng'iroq" },
+          { ar: "شَاشَةٌ", tr: "Shashatun", uz: "Ekran" },
+          { ar: "لَوْحَةُ المَفَاتِيحِ", tr: "Lawhatul-mafatihi", uz: "Klaviatura" },
+          { ar: "فَأْرَةٌ", tr: "Fa'ratun", uz: "Sichqoncha (Mishka)" },
+          { ar: "شَاحِنٌ", tr: "Shahinun", uz: "Zaryadlagich" },
+          { ar: "بَطَّارِيَّةٌ", tr: "Battariyyatun", uz: "Batareya" },
+          { ar: "كَلِمَةُ المُرُورِ", tr: "Kalimatul-mururi", uz: "Parol" },
+          { ar: "مَلَفٌّ", tr: "Malaffun", uz: "Fayl / Hujjat" },
+          { ar: "صُورَةٌ", tr: "Suratun", uz: "Rasm / Surat" },
+          { ar: "فِيدْيُو", tr: "Fidyu", uz: "Video" },
+          { ar: "سَمَّاعَاتٌ", tr: "Samma'atun", uz: "Quloqchin (Naushnik)" },
+          { ar: "طَابِعَةٌ", tr: "Tabi'atun", uz: "Printer" },
+          { ar: "تَحْمِيلٌ", tr: "Tahmilun", uz: "Yuklab olish (Skachat)" }
+        ]
+      },
+      {
+        id: "feelings",
+        title: "19. His-tuyg'ular va Sifatlar (المَشَاعِرُ)",
+        words: [
+          { ar: "سَعِيدٌ / فَرِحٌ", tr: "Sa'idun / Farihun", uz: "Xursand / Baxtli" },
+          { ar: "حَزِينٌ", tr: "Hazinun", uz: "Xafa / G'amgin" },
+          { ar: "غَاضِبٌ", tr: "Ghadibun", uz: "Jahli chiqqan" },
+          { ar: "خَائِفٌ", tr: "Kha'ifun", uz: "Qo'rqqan" },
+          { ar: "مُتْعَبٌ", tr: "Mut'abun", uz: "Charchagan" },
+          { ar: "جَائِعٌ", tr: "Ja'i'un", uz: "Och qolgan" },
+          { ar: "عَطْشَانُ", tr: "'Atshanu", uz: "Chanqagan" },
+          { ar: "مَشْغُولٌ", tr: "Mashghulun", uz: "Band" },
+          { ar: "فَارِغٌ / مُتَفَرِّغٌ", tr: "Farighun / Mutafarrighun", uz: "Bo'sh (vaqti bor)" },
+          { ar: "جَمِيلٌ", tr: "Jamilun", uz: "Chiroyli / Go'zal" },
+          { ar: "قَبِيحٌ", tr: "Qabihun", uz: "Xunuk" },
+          { ar: "كَبِيرٌ", tr: "Kabirun", uz: "Katta" },
+          { ar: "صَغِيرٌ", tr: "Saghirun", uz: "Kichik" },
+          { ar: "طَوِيلٌ", tr: "Tawilun", uz: "Uzun / Baland" },
+          { ar: "قَصِيرٌ", tr: "Qasirun", uz: "Qisqa / Past" },
+          { ar: "جَدِيدٌ", tr: "Jadidun", uz: "Yangi" },
+          { ar: "قَدِيمٌ", tr: "Qadimun", uz: "Eski / Qadimgi" },
+          { ar: "سَهْلٌ", tr: "Sahlun", uz: "Oson" },
+          { ar: "صَعْبٌ", tr: "Sa'bun", uz: "Qiyin" },
+          { ar: "مُهِمٌّ", tr: "Muhimmun", uz: "Muhim" }
+        ]
+      },
+      {
+        id: "verbs",
+        title: "20. Eng kerakli fe'llar (الأَفْعَالُ)",
+        words: [
+          { ar: "ذَهَبَ / يَذْهَبُ", tr: "Dhahaba / Yadhhabu", uz: "Bormoq" },
+          { ar: "جَاءَ / يَجِيءُ", tr: "Ja'a / Yaji'u", uz: "Kelmoq" },
+          { ar: "أَكَلَ / يَأْكُلُ", tr: "Akala / Ya'kulu", uz: "Yemoq" },
+          { ar: "شَرِبَ / يَشْرَبُ", tr: "Shariba / Yashrabu", uz: "Ichmoq" },
+          { ar: "نَامَ / يَنَامُ", tr: "Nama / Yanamu", uz: "Uxlamoq" },
+          { ar: "اِسْتَيْقَظَ / يَسْتَيْقِظُ", tr: "Istayqaza / Yastayqizu", uz: "Uyg'onmoq" },
+          { ar: "قَرَأَ / يَقْرَأُ", tr: "Qara'a / Yaqra'u", uz: "O'qimoq" },
+          { ar: "كَتَبَ / يَكْتُبُ", tr: "Kataba / Yaktubu", uz: "Yozmoq" },
+          { ar: "تَكَلَّمَ / يَتَكَلَّمُ", tr: "Takallama / Yatakallamu", uz: "Gapirmoq" },
+          { ar: "سَمِعَ / يَسْمَعُ", tr: "Sami'a / Yasma'u", uz: "Eshitmoq" },
+          { ar: "رَأَى / يَرَى", tr: "Ra'a / Yara", uz: "Ko'rmoq" },
+          { ar: "فَهِمَ / يَفْهَمُ", tr: "Fahima / Yafhamu", uz: "Tushunmoq" },
+          { ar: "عَرَفَ / يَعْرِفُ", tr: "'Arafa / Ya'rifu", uz: "Bilmoq / Tanimoq" },
+          { ar: "عَمِلَ / يَعْمَلُ", tr: "'Amila / Ya'malu", uz: "Ishlamoq" },
+          { ar: "دَرَسَ / يَدْرُسُ", tr: "Darasa / Yadrusu", uz: "O'qimoq / Ta'lim olmoq" },
+          { ar: "اِشْتَرَى / يَشْتَرِي", tr: "Ishtara / Yashtari", uz: "Sotib olmoq" },
+          { ar: "بَاعَ / يَبِيعُ", tr: "Ba'a / Yabi'u", uz: "Sotmoq" },
+          { ar: "فَتَحَ / يَفْتَحُ", tr: "Fataha / Yaftahu", uz: "Ochmoq" },
+          { ar: "أَغْلَقَ / يُغْلِقُ", tr: "Aghlaqa / Yughliqu", uz: "Yopmoq" },
+          { ar: "سَاعَدَ / يُسَاعِدُ", tr: "Sa'ada / Yusa'idu", uz: "Yordam bermoq" }
+        ]
+      }
+    ];
+
+    const allWordsCombined = vocabTopics.flatMap(t =>
+      t.words.map(w => ({ ...w, topicName: t.title }))
+    );
+
+    const quizData = [
+      {
+        q: "'مُسْتَشْفَى' so'zining o'zbekcha ma'nosi nima?",
+        opts: ["Dorixona", "Shifoxona", "Maktab", "Bozor"],
+        ans: 1
+      },
+      {
+        q: "'صَيْدَلِيَّةٌ' so'zi nimani anglatadi?",
+        opts: ["Dorixona", "Shifokor", "Retsept", "Isitma"],
+        ans: 0
+      },
+      {
+        q: "'تَخْفِيضٌ' so'zining bozordagi ma'nosi nima?",
+        opts: ["Tarozi", "Qimmat", "Chegirma", "Xaridor"],
+        ans: 2
+      },
+      {
+        q: "'جَوَازُ السَّفَرِ' nima?",
+        opts: ["Chipta", "Samolyot", "Mehmonxona", "Pasport"],
+        ans: 3
+      },
+      {
+        q: "'مُبَرْمِجٌ' kasbi qanday tarjima qilinadi?",
+        opts: ["Haydovchi", "Dasturchi", "Oshpaz", "Advokat"],
+        ans: 1
+      },
+      {
+        q: "'ذَهَبَ / يَذْهَبُ' fe'li nimani bildiradi?",
+        opts: ["Kelmoq", "Yemoq", "Bormoq", "Uxlamoq"],
+        ans: 2
+      }
+    ];
+
+    function openTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderReading() {
+      const area = document.getElementById("readingArea");
+      area.innerHTML = "";
+      textTokens.forEach(item => {
+        const span = document.createElement("span");
+        span.className = "word-chip arabic";
+        span.textContent = showTashkil ? item.withTashkil : item.plain;
+        span.onclick = () => {
+          savedWords.add(item.plain);
+          document.getElementById("savedCount").textContent = savedWords.size;
+          document.getElementById("wordInspector").innerHTML =
+            `<div class="arabic" style="font-size:1.7rem;">${item.withTashkil}</div>` +
+            `<div><strong>O'qilishi:</strong> ${item.tr}</div>` +
+            `<div><strong>Tarjimasi:</strong> ${item.meaning}</div>`;
+        };
+        area.appendChild(span);
+      });
+    }
+
+    function toggleTashkil() {
+      showTashkil = !showTashkil;
+      renderReading();
+    }
+
+    function getActiveWordsPool() {
+      if (selectedTopicId === "all") {
+        return allWordsCombined;
+      }
+      const topic = vocabTopics.find(t => t.id === selectedTopicId) || vocabTopics[0];
+      return topic.words.map(w => ({ ...w, topicName: topic.title }));
+    }
+
+    function renderTopicsBar() {
+      const bar = document.getElementById("topicsBar");
+      document.getElementById("topicCountBadge").textContent = vocabTopics.length;
+      bar.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "topic-pill" + (selectedTopicId === "all" ? " active" : "");
+      allBtn.textContent = `Barchasi (1–${vocabTopics.length} mavzu · ${allWordsCombined.length} so'z)`;
+      allBtn.onclick = () => {
+        selectedTopicId = "all";
+        fcIndex = 0;
+        document.getElementById("vocabSearch").value = "";
+        renderTopicsBar();
+        renderVocabList();
+        renderFlashcard();
+      };
+      bar.appendChild(allBtn);
+
+      vocabTopics.forEach(topic => {
+        const btn = document.createElement("button");
+        btn.className = "topic-pill" + (topic.id === selectedTopicId ? " active" : "");
+        btn.textContent = `${topic.title} (${topic.words.length})`;
+        btn.onclick = () => {
+          selectedTopicId = topic.id;
+          fcIndex = 0;
+          document.getElementById("vocabSearch").value = "";
+          renderTopicsBar();
+          renderVocabList();
+          renderFlashcard();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderVocabList() {
+      const list = document.getElementById("vocabList");
+      const query = document.getElementById("vocabSearch").value.trim().toLowerCase();
+      const pool = getActiveWordsPool();
+
+      let wordsToShow = [];
+      if (query) {
+        document.getElementById("activeTopicTitle").textContent = "Qidiruv natijalari";
+        allWordsCombined.forEach(w => {
+          if (
+            w.uz.toLowerCase().includes(query) ||
+            w.tr.toLowerCase().includes(query) ||
+            w.ar.includes(query) ||
+            w.topicName.toLowerCase().includes(query)
+          ) {
+            wordsToShow.push(w);
+          }
+        });
+      } else if (selectedTopicId === "all") {
+        document.getElementById("activeTopicTitle").textContent = `Barchasi (1–${vocabTopics.length} mavzu)`;
+        wordsToShow = pool;
+      } else {
+        const topic = vocabTopics.find(t => t.id === selectedTopicId) || vocabTopics[0];
+        document.getElementById("activeTopicTitle").textContent = topic.title;
+        wordsToShow = pool;
+      }
+
+      document.getElementById("wordsCountBadge").textContent = wordsToShow.length;
+
+      if (wordsToShow.length === 0) {
+        list.innerHTML = `<div style="color:var(--muted);">Hech narsa topilmadi. Boshqa so'z yozib ko'ring.</div>`;
+        return;
+      }
+
+      list.innerHTML = wordsToShow.map(v => `
+        <div class="vocab-item">
+          <div style="font-size:0.75rem; color:var(--accent); margin-bottom:4px;">${v.topicName}</div>
+          <div class="arabic" style="font-size:1.6rem;">${v.ar}</div>
+          <div style="color:var(--gold); font-size:0.9rem;">${v.tr}</div>
+          <div style="margin-top:4px; font-weight:600;">${v.uz}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderFlashcard() {
+      const words = getActiveWordsPool();
+      const card = words[fcIndex % words.length];
+      isFlipped = false;
+      document.getElementById("fcArabic").textContent = card.ar;
+      document.getElementById("fcHint").textContent = "Tarjimasini ko'rish uchun kartochkani bosing";
+    }
+
+    function flipCard() {
+      const words = getActiveWordsPool();
+      const card = words[fcIndex % words.length];
+      isFlipped = !isFlipped;
+      if (isFlipped) {
+        document.getElementById("fcArabic").textContent = card.uz;
+        document.getElementById("fcHint").textContent = `O'qilishi: ${card.tr} (${card.ar})`;
+      } else {
+        renderFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      const words = getActiveWordsPool();
+      fcIndex = (fcIndex + 1) % words.length;
+      renderFlashcard();
+    }
+
+    function renderQuiz() {
+      const current = quizData[quizIndex];
+      document.getElementById("quizQuestion").textContent = current.q;
+      document.getElementById("quizFeedback").textContent = "";
+      const optsDiv = document.getElementById("quizOptions");
+      optsDiv.innerHTML = "";
+
+      current.opts.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.className = "quiz-opt";
+        b.textContent = opt;
+        b.onclick = () => {
+          if (idx === current.ans) {
+            score += 10;
+            document.getElementById("quizScore").textContent = score;
+            document.getElementById("quizFeedback").textContent = "To'g'ri! +10 ball";
+          } else {
+            document.getElementById("quizFeedback").textContent =
+              `Xato. To'g'ri javob: ${current.opts[current.ans]}`;
+          }
+          setTimeout(() => {
+            quizIndex = (quizIndex + 1) % quizData.length;
+            renderQuiz();
+          }, 1100);
+        };
+        optsDiv.appendChild(b);
+      });
+    }
+
+    renderReading();
+    renderTopicsBar();
+    renderVocabList();
+    renderFlashcard();
+    renderQuiz();
+  </script>
+</body>
+</html>
